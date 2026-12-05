@@ -126,6 +126,9 @@ def test_retry_honours_retry_after(home, mock_http, monkeypatch):
         return httpx.Response(200, text="ok")
 
     mock_http(h)
+    # no per-host politeness pause here: with a mocked sleep and a coarse clock (Windows, Python < 3.13) it can
+    # also come out as exactly 4 s and be mistaken for a Retry-After wait
+    monkeypatch.setitem(net._delay_override, "api.example.com", 0.0)
     sleeps = []
     monkeypatch.setattr(net.time, "sleep", sleeps.append)
     assert net.get("https://api.example.com/r").text == "ok"
