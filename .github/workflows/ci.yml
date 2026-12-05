@@ -30,5 +30,13 @@ jobs:
           python-version: ${{ matrix.python }}
           allow-prereleases: true
       - run: python -m pip install -e ".[dev,dashboard]"
-      - run: python -m pytest --cov --cov-report=term
+      - name: Tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest --cov --cov-report=term -rfE 2>&1 | tee pytest.log
+      - name: Show failing tests
+        if: failure()
+        shell: bash
+        run: grep -E "^(FAILED|ERROR) " pytest.log | head -20 | sed 's/^/::error title=Test failure::/' || true
       - run: python -m infocollector.cli selftest
