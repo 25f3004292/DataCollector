@@ -295,7 +295,16 @@ def test_report_html(cli, tmp_path):
 def test_schedule_prints_without_installing(cli, capsys, monkeypatch):
     import subprocess
 
-    monkeypatch.setattr(subprocess, "run", lambda *a, **k: pytest.fail("must not run without --install"))
+    real_run = subprocess.run
+
+    def guard(args, *a, **k):
+        # only scheduler commands are forbidden; Python itself may run others (e.g. `ver` on Windows 3.11)
+        prog = (args[0] if isinstance(args, (list, tuple)) else str(args).split()[0]).lower()
+        if any(x in prog for x in ("schtasks", "crontab")):
+            pytest.fail("must not run without --install")
+        return real_run(args, *a, **k)
+
+    monkeypatch.setattr(subprocess, "run", guard)
     assert cli.main(["schedule", "--at", "04:30"]) == 0
     out = capsys.readouterr().out
     assert "update" in out and ("04:30" in out or "30 4" in out)
