@@ -1,0 +1,96 @@
+/* Styles for records-table.tsx: explicit grid lines, sticky first column, restrained tags, calculation row. */
+
+.records-shell {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+  color: var(--ink);
+}
+.records-scroll { overflow: auto; max-height: var(--records-max-height, 62vh); outline: none; }
+.records-scroll:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.records-table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+
+.records-header-cell {
+  position: sticky; top: 0; z-index: 2; background: var(--inset); text-align: left; font-weight: 500;
+  color: var(--ink-2); border-bottom: 1px solid var(--line-strong); border-right: 1px solid var(--line);
+  height: 36px; padding: 0; white-space: nowrap;
+}
+.records-header-cell:last-child { border-right: 0; }
+.records-header-button {
+  display: flex; align-items: center; gap: 7px; width: 100%; height: 36px; padding: 0 12px; background: none;
+  border: 0; color: inherit; font: inherit; cursor: default; text-align: left;
+}
+.records-header-button[data-sortable="true"] { cursor: pointer; }
+.records-header-button[data-sortable="true"]:hover { color: var(--ink); background: var(--hover); }
+.records-header-icon { display: inline-flex; color: var(--ink-3); }
+.records-sort { display: inline-flex; color: var(--ink-3); opacity: 0; transition: opacity .15s, transform .2s var(--ease-out-strong); }
+.records-header-button:hover .records-sort, .records-sort.is-visible { opacity: 1; }
+.records-sort.is-visible { color: var(--accent-ink); }
+
+.records-company-header { display: flex; align-items: center; gap: 10px; padding: 0 12px; height: 36px; }
+
+.records-sticky-cell { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line-strong); }
+.records-header-cell.records-sticky-cell { z-index: 3; background: var(--inset); }
+
+.records-cell {
+  height: 40px; padding: 0 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+  white-space: nowrap; vertical-align: middle; color: var(--ink-2);
+}
+.records-cell:last-child { border-right: 0; }
+.records-row { transition: background .12s; }
+.records-row:hover .records-cell, .records-row:hover .records-sticky-cell { background: var(--hover); }
+.records-row.is-selected .records-cell, .records-row.is-selected .records-sticky-cell { background: var(--accent-tint); }
+
+.records-company-cell { display: flex; align-items: center; gap: 10px; color: var(--ink); min-width: 0; }
+.records-company-mark {
+  width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; flex: none;
+  font-size: 10px; font-weight: 700; letter-spacing: .02em; color: #fff; background: var(--ink-3);
+}
+.records-company-name {
+  color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: left;
+}
+.records-company-name.has-link:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.records-checkbox { position: relative; display: inline-flex; cursor: pointer; flex: none; }
+.records-checkbox input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.records-checkbox-box {
+  width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--field);
+  display: grid; place-items: center; color: #fff; transition: background .12s, border-color .12s;
+}
+.records-checkbox:hover .records-checkbox-box { border-color: var(--ink-3); }
+.records-checkbox input:focus-visible + .records-checkbox-box { box-shadow: 0 0 0 2px var(--accent-tint), 0 0 0 1px var(--accent); }
+.records-checkbox-box.is-active { background: var(--accent); border-color: var(--accent); }
+.records-checkbox-dash { width: 8px; height: 2px; border-radius: 2px; background: #fff; }
+
+.records-tags { display: flex; align-items: center; gap: 4px; }
+.records-tag {
+  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: var(--radius-chip);
+  font-size: 11.5px; color: var(--ink); background: color-mix(in srgb, var(--tag-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tag-color) 26%, transparent);
+}
+.records-tag-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.records-more-tag { font-size: 11px; color: var(--ink-3); }
+
+.records-muted { color: var(--ink-3); }
+.records-strength, .records-average { display: inline-flex; align-items: center; gap: 7px; }
+.records-strength-dot { width: 7px; height: 7px; border-radius: 50%; }
+.records-link {
+  display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); text-decoration: none;
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+}
+.records-link:hover { color: var(--accent-ink); }
+
+.records-calculation-row .records-cell {
+  position: sticky; bottom: 0; background: var(--inset); border-top: 1px solid var(--line-strong);
+  border-bottom: 0; color: var(--ink-3); font-size: 12px; z-index: 1;
+}
+.records-calculation-row .records-sticky-cell { z-index: 2; }
+.records-calculation-number { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.records-add-calculation {
+  display: inline-flex; align-items: center; gap: 5px; color: var(--ink-3); background: none; border: 0; font: inherit;
+}
+
+.records-empty { padding: 40px 16px; text-align: center; color: var(--ink-3); font-size: 13px; }
+.records-num { font-variant-numeric: tabular-nums; text-align: right; }
