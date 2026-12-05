@@ -8,7 +8,33 @@ NPTEL, …), ranks it, and stores it in a compact **layered store** you can chat
 built-in **Tutor**, or turn into a training corpus. Version 0.2.0 (see `CHANGELOG.md`). The command-line tool and
 Python package are called `infocollector`.
 
-**▶ Demo video:** *(link coming)*
+**▶ See it in action:** [step-by-step screenshots](#how-it-works-step-by-step) below.
+
+## How it works (step by step)
+
+**Step 1: Open OpenShelf and press Continue.** On first launch it says what the app is and the one rule: the material belongs to universities like MIT and is for personal, educational use only (no commercial use).
+
+![Step 1: welcome screen](screenshots/step1-welcome.png)
+
+**Step 2: Add your free Gemini key.** Click **Add a Gemini key** (top right) and paste it in. Quotes or a `GEMINI_API_KEY=` prefix are fine.
+
+![Step 2: add a Gemini key](screenshots/step2-key.png)
+
+**Step 3: Search for anything.** Type what you want to learn and press **Send**.
+
+![Step 3: ask a research question](screenshots/step3-ask.png)
+
+**Step 4: Wait while the data is collected.** OpenShelf searches arXiv, OpenAlex, Semantic Scholar, MIT OpenCourseWare, NPTEL and more, then saves the papers and lecture notes.
+
+![Step 4: collecting](screenshots/step4-collect.png)
+
+**Step 5: Check the tables.** **Library → Documents** lists every saved file; **Catalog** lists every paper and course it found.
+
+![Step 5: library tables](screenshots/step5-library.png)
+
+**Step 6: Ask questions in the chat.** Answers cite the documents you collected. Ask follow-ups, or type `/` for commands.
+
+![Step 6: chat with your library](screenshots/step6-chat.png)
 
 ## Try it in 2 minutes (Windows)
 
