@@ -21,6 +21,21 @@ from . import config
 COOLDOWN = {"rate": 65.0, "daily": 3600.0, "invalid": 24 * 3600.0, "down": 30.0}
 
 
+_KEY_PREFIX = re.compile(r"^(?:export\s+)?(?:GEMINI_API_KEYS?|GOOGLE_API_KEY)\s*[=:]\s*", re.IGNORECASE)
+_QUOTES = "\"'`“”‘’"
+
+
+def clean_key(raw: str) -> str:
+    """Tidy a pasted key: drop spaces, a `GEMINI_API_KEY=` prefix and any surrounding quotes (straight or curly)."""
+    key = (raw or "").strip()
+    key = _KEY_PREFIX.sub("", key).strip()
+    while key and key[0] in _QUOTES:
+        key = key[1:].strip()
+    while key and key[-1] in _QUOTES + ",;":
+        key = key[:-1].strip()
+    return "".join(key.split())
+
+
 @dataclass
 class KeyState:
     id: str
@@ -64,7 +79,7 @@ class KeyPool:
     def _env_keys(self) -> list[str]:
         raw = ",".join(os.environ.get(n, "") for n in ("GEMINI_API_KEYS", "GEMINI_API_KEY", "GOOGLE_API_KEY"))
         out = []
-        for k in (x.strip() for x in raw.split(",")):
+        for k in (clean_key(x) for x in raw.split(",")):
             if k and k not in out:
                 out.append(k)
         return out
@@ -111,7 +126,7 @@ class KeyPool:
             return [k.public() for k in self._keys]
 
     def add(self, key: str, label: str = "") -> dict:
-        key = key.strip()
+        key = clean_key(key)
         if not re.fullmatch(r"[A-Za-z0-9_\-\.]{20,200}", key):
             raise ValueError("that does not look like an API key")
         with self._lock:

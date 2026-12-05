@@ -519,3 +519,21 @@ def test_app_launcher_never_ties_the_server_to_the_browser_process(home, monkeyp
     assert spawned == [8765] and opened and opened[0][1] == "--app=http://127.0.0.1:8765/"
     # second launch while the server is already running: just another window, no second server
     assert desktop.run_app(8765) == 0 and spawned == [8765] and len(opened) == 2
+
+
+def test_clean_key_accepts_pasted_variants():
+    from infocollector.keys import clean_key
+
+    k = "AIzaSyD-example_key.1234567890abcdef"
+    for raw in (k, f'"{k}"', f"'{k}'", f"  {k}  ", f"“{k}”", f'GEMINI_API_KEY="{k}"', f"export GEMINI_API_KEY={k}",
+                f'"{k}",', f"{k}\n"):
+        assert clean_key(raw) == k, raw
+    assert clean_key("") == ""
+
+
+def test_add_strips_quotes(pool):
+    k = "AIzaSyD-example_key.1234567890abcdef"
+    pool.POOL.add(f'"{k}"')
+    assert len(pool.POOL.list()) == 1
+    with pytest.raises(ValueError):
+        pool.POOL.add(k)  # same key without quotes is recognised as a duplicate

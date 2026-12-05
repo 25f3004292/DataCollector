@@ -188,7 +188,7 @@ export function SettingsDialog({ open, onClose, status, onChanged, profileName, 
                     onKeyDown={(e) => e.key === "Enter" && newKey.trim() && add()}
                     type="password"
                     autoComplete="off"
-                    placeholder="Paste a Gemini API key"
+                    placeholder="Paste your Gemini API key (with or without quotes)"
                     className="flex-1 min-w-0 rounded-lg bg-white/[0.04] border border-white/[0.06] px-3 py-2 text-sm text-white/85 placeholder:text-white/25 outline-none focus:border-violet-400/40 font-mono"
                     aria-label="Gemini API key"
                   />
