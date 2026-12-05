@@ -1,8 +1,30 @@
-# infocollector
+# 📚 OpenShelf
 
-Collects high-value research papers and course material on a topic (e.g. "AGI") from
-**15 research-paper / open-content APIs** and **20 top institutes / research labs**, ranks it, and stores it in a
-compact **layered store** you can search or turn into a training corpus. Version 0.2.0 (see `CHANGELOG.md`).
+**Tell it what you want to learn. It builds you a library, then teaches you from it.**
+
+OpenShelf collects high-value research papers and free university course material on a topic (e.g. "AGI") from
+**15 research-paper / open-content APIs** and **20 top institutes / research labs** (MIT OpenCourseWare, Stanford,
+NPTEL, …), ranks it, and stores it in a compact **layered store** you can chat with, search, learn from with the
+built-in **Tutor**, or turn into a training corpus. Version 0.2.0 (see `CHANGELOG.md`). The command-line tool and
+Python package are called `infocollector`.
+
+**▶ Demo video:** *(link coming)*
+
+## Try it in 2 minutes (Windows)
+
+```powershell
+git clone https://github.com/25f3004292/DataCollector.git OpenShelf
+cd OpenShelf
+python -m venv .venv
+.venv\Scripts\pip install -e ".[dashboard]"
+.venv\Scripts\python -m playwright install chromium
+.venv\Scripts\infocollector app --install    # adds an OpenShelf shortcut to your Desktop and Start menu
+```
+
+Open **OpenShelf** from the Desktop and click **Continue** on the welcome screen. Add a free Gemini key under
+**Settings → API keys** (get one at [aistudio.google.com](https://aistudio.google.com/apikey)), then ask something
+like *"I need information about quantum machine learning"*. OpenShelf is a private desktop app: your library,
+chats and keys never leave your PC, which is why there is no shared online version.
 
 > **Before you use it, read [USAGE_RULES.md](USAGE_RULES.md) and [PRIVACY.md](PRIVACY.md).** The code is MIT
 > licensed ([LICENSE](LICENSE)); the papers and course materials it downloads are **not**: each keeps its own
@@ -27,7 +49,7 @@ Keys and settings can live in `.env` (project folder or data folder); real envir
 .venv\Scripts\infocollector app --install
 ```
 
-creates a **Research Collector** shortcut on your Desktop and in the Start menu. It opens the dashboard in its own
+creates an **OpenShelf** shortcut on your Desktop and in the Start menu. It opens the dashboard in its own
 window (Edge/Chrome app mode: no address bar or tabs, its own taskbar entry) and stops the server when you close
 it. `infocollector app` opens it from a terminal; `infocollector app --uninstall` removes the shortcuts.
 

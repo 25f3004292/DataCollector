@@ -441,7 +441,7 @@ def create_app() -> FastAPI:
             raise HTTPException(404, "none of the selected files exist anymore")
         size = spool.tell()
         spool.seek(0)
-        name = f"Research Collector - {n} file{'s' if n != 1 else ''} - {time.strftime('%Y-%m-%d %H-%M')}.zip"
+        name = f"OpenShelf - {n} file{'s' if n != 1 else ''} - {time.strftime('%Y-%m-%d %H-%M')}.zip"
 
         def stream():
             try:

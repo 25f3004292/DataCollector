@@ -1,6 +1,6 @@
 # Usage rules (the rulebook)
 
-Research Collector is a tool. It helps you find and download open research papers and free university course
+OpenShelf is a tool. It helps you find and download open research papers and free university course
 materials for **your own study and non-commercial research**. The documents it downloads are **not ours and not
 yours**: they belong to their authors and publishers, and each one keeps its own licence. By using the app you
 agree to follow these rules.

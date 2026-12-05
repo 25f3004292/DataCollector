@@ -7,7 +7,7 @@
   * the server runs as its own background process and stops by itself a few minutes after the last window
     closes (never while research is running).
 
-`infocollector app --install` creates "Research Collector" shortcuts on the Desktop and in the Start menu that
+`infocollector app --install` creates "OpenShelf" shortcuts on the Desktop and in the Start menu that
 launch it without a console window. `--uninstall` removes them.
 """
 
@@ -26,7 +26,8 @@ from pathlib import Path
 
 from . import config
 
-APP_NAME = "Research Collector"
+APP_NAME = "OpenShelf"
+OLD_NAMES = ("Research Collector",)  # earlier shortcut names, removed on install/uninstall
 DEFAULT_PORT = 8765
 
 
@@ -205,10 +206,20 @@ def _ps(script: str) -> str:
     return r.stdout.strip()
 
 
-def shortcut_paths() -> list[Path]:
+def shortcut_paths(name: str = APP_NAME) -> list[Path]:
     desktop = _ps("[Environment]::GetFolderPath('Desktop')")
     programs = _ps("[Environment]::GetFolderPath('Programs')")
-    return [Path(desktop) / f"{APP_NAME}.lnk", Path(programs) / f"{APP_NAME}.lnk"]
+    return [Path(desktop) / f"{name}.lnk", Path(programs) / f"{name}.lnk"]
+
+
+def _remove_old_shortcuts() -> list[Path]:
+    removed = []
+    for old in OLD_NAMES:
+        for lnk in shortcut_paths(old):
+            if lnk.exists():
+                lnk.unlink()
+                removed.append(lnk)
+    return removed
 
 
 def install_shortcuts() -> list[Path]:
@@ -219,6 +230,7 @@ def install_shortcuts() -> list[Path]:
     icon = write_icon(config.HOME / "app-icon.ico")
     project = Path(__file__).resolve().parent.parent
     args = f'-m infocollector.cli --home "{config.HOME}" app'
+    _remove_old_shortcuts()
     made = []
     for lnk in shortcut_paths():
         lnk.parent.mkdir(parents=True, exist_ok=True)
@@ -226,13 +238,13 @@ def install_shortcuts() -> list[Path]:
         _ps("$s=(New-Object -ComObject WScript.Shell).CreateShortcut('" + q(lnk) + "');"
             "$s.TargetPath='" + q(pythonw) + "';$s.Arguments='" + q(args) + "';"
             "$s.WorkingDirectory='" + q(project) + "';$s.IconLocation='" + q(icon) + "';"
-            "$s.Description='Research Collector: collect and chat with research papers';$s.Save()")
+            "$s.Description='OpenShelf: collect and chat with research papers';$s.Save()")
         made.append(lnk)
     return made
 
 
 def uninstall_shortcuts() -> list[Path]:
-    removed = []
+    removed = _remove_old_shortcuts()
     for lnk in shortcut_paths():
         if lnk.exists():
             lnk.unlink()

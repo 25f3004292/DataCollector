@@ -4,7 +4,7 @@ import { BookOpen, CheckCircle2, GraduationCap, ScrollText, X, XCircle } from "l
 import { cn } from "@/lib/utils"
 
 /** Shown name of the app (window title, welcome screen, rules). */
-export const APP_NAME = "Research Collector"
+export const APP_NAME = "OpenShelf"
 
 const MAY = [
   "Read, study and take notes from everything you collect",

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 The Research Collector contributors
+Copyright (c) 2026 The OpenShelf contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-This licence covers the Research Collector source code only. It does NOT cover
+This licence covers the OpenShelf source code only. It does NOT cover
 any papers, course materials or other documents the software downloads: those
 belong to their authors and publishers and keep their own licences. See
 USAGE_RULES.md.

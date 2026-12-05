@@ -1,6 +1,6 @@
 # Privacy
 
-Research Collector runs **entirely on your computer**. There is no account, no server of ours, no analytics and
+OpenShelf runs **entirely on your computer**. There is no account, no server of ours, no analytics and
 no tracking.
 
 ## What stays on your computer
